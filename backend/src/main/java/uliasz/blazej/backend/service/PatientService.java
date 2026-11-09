@@ -45,4 +45,15 @@ public class PatientService {
 
 
     }
+
+    public PatientDto GetPatientByEmail(String email){
+        Optional<Patient> foundPatient = patientRepository.findByEmail(email);
+        return foundPatient.map(value -> new PatientDto(value.getId(),
+                value.getName(),
+                value.getPhoneNumber(),
+                value.getEmail(),
+                value.getPESEL())).orElse(null);
+
+
+    }
 }

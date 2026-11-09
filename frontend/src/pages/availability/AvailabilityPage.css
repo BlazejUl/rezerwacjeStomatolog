@@ -1,0 +1,302 @@
+/* --- GŁÓWNY UKŁAD STRONY --- */
+.reservation-page {
+    padding: 30px 20px;
+    background-color: #f8fafc;
+    min-height: calc(100vh - 70px);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reservation-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .reservation-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- KARTY (KALENDARZ I PRAWY PANEL) --- */
+.calendar-card, .slots-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 24px;
+}
+
+.calendar-card h3, .slots-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #1e293b;
+}
+
+/* --- NAGŁÓWEK KALENDARZA --- */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.calendar-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.cal-nav-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.cal-nav-btn:hover {
+    background: #e2e8f0;
+}
+
+/* --- SIATKA DNI TYGODNIA I MIESIĄCA --- */
+.calendar-grid-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.calendar-day.empty {
+    border: none;
+    background: transparent;
+    cursor: default;
+}
+
+.calendar-day:hover:not(.empty) {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0284c7;
+}
+
+/* --- WYBRANY DZIEŃ --- */
+.calendar-day.selected {
+    background-color: #0284c7;
+    color: white;
+    border-color: #0284c7;
+    font-weight: 600;
+}
+
+/* --- DNI Z USTAWIONĄ DOSTĘPNOŚCIĄ --- */
+.calendar-day.has-availability {
+    border-color: #10b981;
+    background-color: #ecfdf5;
+}
+
+.calendar-day.has-availability.selected {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: white;
+}
+
+.selected-date-text {
+    color: #0284c7;
+    font-weight: 600;
+}
+
+/* --- SEKCJA INFORMACYJNA O DOSTĘPNOŚCI --- */
+.availability-info-box {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.availability-info-box p {
+    margin: 8px 0;
+    color: #166534;
+    font-size: 14px;
+}
+
+.availability-form-box {
+    margin-top: 15px;
+}
+
+.no-reservation-text {
+    color: #64748b;
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* --- FORMULARZ DODAWANIA DOSTĘPNOŚCI --- */
+.availability-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.time-input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.time-input:focus {
+    border-color: #0284c7;
+}
+
+/* --- PRZYCISKI --- */
+.slot-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: center;
+}
+
+.slot-btn.available {
+    background-color: #0284c7;
+    color: white;
+}
+
+.slot-btn.available:hover {
+    background-color: #0369a1;
+}
+
+.btn-delete-reservation {
+    margin-top: 12px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-delete-reservation:hover {
+    background-color: #b91c1c;
+}
+
+/* --- FORMULARZ DOSTĘPNOŚCI --- */
+.availability-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+/* Układ obok siebie dla godzin startu i końca */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr; /* Na telefonach jeden pod drugim */
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    letter-spacing: 0.3px;
+}
+
+/* Stylizowany selektor (select) */
+.time-select {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #0f172a;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none; /* Usuwa domyślną strzałkę systemową w niektórych przeglądarkach */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.time-select:hover {
+    border-color: #94a3b8;
+    background-color: #f1f5f9;
+}
+
+.time-select:focus {
+    border-color: #0284c7;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}

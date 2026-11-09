@@ -6,6 +6,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import uliasz.blazej.backend.database.entity.Dentist;
 import uliasz.blazej.backend.database.repository.DentistRepository;
 import uliasz.blazej.backend.dto.DentistDto;
+import uliasz.blazej.backend.dto.PatientDto;
 import uliasz.blazej.backend.service.DentistService;
 
 import java.net.URI;
@@ -23,9 +24,19 @@ public class DentistController {
     }
 
 
-    @GetMapping("api/vi/dentists")
+    @GetMapping("api/v1/dentists")
     public ResponseEntity<List<DentistDto>> getAllDentists(){
         return ResponseEntity.ok(dentistService.getAllDentistsForPatient());
+    }
+
+    @GetMapping("api/v1/dentist/email")
+    public ResponseEntity<DentistDto> getDentistIdByEmail(@RequestParam String email){
+        DentistDto dentistDto = dentistService.getDentistByEmail(email);
+        if (dentistDto == null){
+            return ResponseEntity.notFound().build();
+        }else {
+            return ResponseEntity.ok(dentistDto);
+        }
     }
 
     @PostMapping("api/v1/auth/register/dentist")

@@ -1,0 +1,32 @@
+.home-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 75px); 
+    text-align: center;
+    padding: 20px;
+    background-color: #f9fafb;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    color: #1f2937;
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #4b5563;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+}

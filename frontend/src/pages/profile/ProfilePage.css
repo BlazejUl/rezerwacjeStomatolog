@@ -1,0 +1,72 @@
+.profile-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: calc(100vh - 75px);
+    background-color: #f9fafb;
+    box-sizing: border-box;
+}
+
+.profile-page .text {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.profile-page .divider {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 14px;
+}
+
+.profile-page .change-button {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.profile-page .change-button:hover {
+    background-color: #f3f4f6;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.profile-page .logOff-button {
+    color: #dc2626;
+    border-color: #fca5a5;
+}
+
+.profile-page .logOff-button:hover {
+    background-color: #fee2e2;
+    border-color: #dc2626;
+    color: #b91c1c;
+}
+
+.btn-delete {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #b91c1c;
+}

@@ -11,6 +11,7 @@ import java.util.List;
 
 public interface ReservationRepository extends CrudRepository<Reservation,Integer> {
     List<Reservation> findAllByIdDentistAvailability(Integer idDentistAvailability);
+    List<Reservation> findAllByIdPatient(Integer idPatient);
 
     @Procedure(procedureName = "add_reservation_safely", outputParameterName = "p_new_id")
     Integer saveReservation(

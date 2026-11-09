@@ -1,0 +1,256 @@
+/* --- GŁÓWNY KONTENER STRONY --- */
+.reservation-page {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: #f9fafb;
+    min-height: calc(100vh - 75px);
+    box-sizing: border-box;
+}
+
+.reservation-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    align-items: flex-start;
+}
+
+.calendar-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    max-width: 450px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.cal-nav-btn {
+    background: #f3f4f6;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cal-nav-btn:hover {
+    background: #e5e7eb;
+}
+
+.calendar-grid-header, .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.day-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    padding-bottom: 8px;
+}
+
+.slots-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex: 1;
+}
+
+.slots-card h3 {
+    font-size: 18px;
+    color: #1f2937;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.selected-date-text {
+    color: #007bff;
+}
+
+.slots-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* --- GUZIKI GODZIN --- */
+.slot-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+/* Wolny termin – niebieski */
+.slot-btn.available {
+    background-color: #007bff;
+    color: white;
+}
+
+.slot-btn.available:hover {
+    background-color: #0056b3;
+}
+
+/* Zajęty termin – czerwony, zablokowany */
+.slot-btn.booked {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* --- RESPONSYWNOŚĆ (Dla mniejszych ekranów) --- */
+@media (max-width: 768px) {
+    .reservation-container {
+        flex-direction: column;
+    }
+    .calendar-card {
+        max-width: 100%;
+    }
+}
+
+/* --- SELEKTOR DENTYSTY NAD KALENDARZEM --- */
+.dentist-select-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.dentist-select-container label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.dentist-select-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #1f2937;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.dentist-select-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    background: #ffffff;       /* Jasne tło dla dostępnego dnia */
+    color: #1f2937;            /* Ciemny, w pełni czytelny kolor tekstu */
+    border: 1px solid #d1d5db; /* Wyraźna ramka */
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.calendar-day:hover:not(.empty, .disabled-day) {
+    background: #e0f2fe;       
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.calendar-day.selected {
+    background-color: #007bff; 
+    color: white;              
+    border-color: #007bff;
+    font-weight: 600;
+}
+
+.calendar-day.disabled-day {
+    background-color: #f3f4f6; 
+    color: #9ca3af;           
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.calendar-day.disabled-day:hover {
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+}
+
+.user-reservation-box {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.user-reservation-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: #166534;
+}
+
+.user-reservation-box p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #15803d;
+}
+
+.no-reservation-text {
+    color: #6b7280 !important;
+    font-style: italic;
+    font-size: 14px;
+    margin: 0 !important;
+}
+
+.btn-delete-reservation {
+    margin-top: 8px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-delete-reservation:hover {
+    background-color: #b91c1c;
+}

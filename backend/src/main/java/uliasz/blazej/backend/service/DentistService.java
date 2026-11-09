@@ -5,8 +5,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import uliasz.blazej.backend.database.entity.Dentist;
+import uliasz.blazej.backend.database.entity.Patient;
 import uliasz.blazej.backend.database.repository.DentistRepository;
 import uliasz.blazej.backend.dto.DentistDto;
+import uliasz.blazej.backend.dto.PatientDto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,5 +50,13 @@ public class DentistService {
             dentistsDtos.add(dto);
         }
         return dentistsDtos;
+    }
+
+    public DentistDto getDentistByEmail(String email){
+        Optional<Dentist> foundDentist = dentistRepository.findByEmail(email);
+        return foundDentist.map(value -> new DentistDto(value.getId(),
+                value.getName(),
+                value.getEmail()
+        )).orElse(null);
     }
 }

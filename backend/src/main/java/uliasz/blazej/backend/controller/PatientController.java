@@ -32,6 +32,16 @@ public class PatientController {
         }
     }
 
+    @GetMapping("api/v1/patient/email")
+    public ResponseEntity<PatientDto> getPatientIdByEmail(@RequestParam String email){
+        PatientDto patientDto = patientService.GetPatientByEmail(email);
+        if (patientDto == null){
+            return ResponseEntity.notFound().build();
+        }else {
+            return ResponseEntity.ok(patientDto);
+        }
+    }
+
     @PostMapping("api/v1/auth/register/patient")
     public ResponseEntity<PatientDto> addPatient(@RequestBody Patient patient){
         Patient savedPatient = patientService.register(patient);
