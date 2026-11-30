@@ -27,7 +27,7 @@ export function ReservationPage({ isLoginOpen, setIsLoginOpen, userId, setUserId
     useEffect(() => {
         const fetchDentists = async () => {
             try {
-                const response = await axios.get('http://localhost:8080/api/v1/dentists', {
+                const response = await axios.get('https://localhost:8443/api/v1/dentists', {
                     withCredentials: true
                 });
                 setDentists(response.data);
@@ -50,14 +50,14 @@ export function ReservationPage({ isLoginOpen, setIsLoginOpen, userId, setUserId
             }
 
             try {
-                const response = await axios.get(`http://localhost:8080/api/v1/reservation`, {
+                const response = await axios.get(`https://localhost:8443/api/v1/reservation`, {
                     params: { idPatient: userId },
                     withCredentials: true
                 });
 
                 const resData = response.data;
                 if (resData && resData.idDentistAvailability) {
-                    const availResponse = await axios.get(`http://localhost:8080/api/v1/availabilities/${resData.idDentistAvailability}`, {
+                    const availResponse = await axios.get(`https://localhost:8443/api/v1/availabilities/${resData.idDentistAvailability}`, {
                         withCredentials: true
                     });
 
@@ -85,7 +85,7 @@ export function ReservationPage({ isLoginOpen, setIsLoginOpen, userId, setUserId
 
         const fetchAvailabilities = async () => {
             try {
-                const response = await axios.get(`http://localhost:8080/api/v1/availabilities`, {
+                const response = await axios.get(`https://localhost:8443/api/v1/availabilities`, {
                     params: { 
                         idDentist: selectedDentistId,
                         date: tomorrowString
@@ -139,12 +139,12 @@ export function ReservationPage({ isLoginOpen, setIsLoginOpen, userId, setUserId
 
     const fetchReservations = async (availabilityId) => {
         try {
-            const response = await axios.get(`http://localhost:8080/api/v1/reservations/${availabilityId}`, {
+            const response = await axios.get(`https://localhost:8443/api/v1/reservations/${availabilityId}`, {
                 withCredentials: true
             });
 
             const hours = response.data.map(item => {
-                const rawTime = item.start || item.Start;
+                const rawTime = item.start;
                 return rawTime ? rawTime.slice(0, 5) : '';
             });
             
@@ -178,7 +178,7 @@ export function ReservationPage({ isLoginOpen, setIsLoginOpen, userId, setUserId
         };
 
         try {
-            const response = await axios.post('http://localhost:8080/api/v1/reservations', {
+            const response = await axios.post('https://localhost:8443/api/v1/reservations', {
                 idPatient: userId,
                 idDentist: selectedDentistId,
                 start: time,
@@ -210,7 +210,7 @@ export function ReservationPage({ isLoginOpen, setIsLoginOpen, userId, setUserId
         if (!userReservation) return;
 
         try {
-            await axios.delete(`http://localhost:8080/api/v1/reservation/${userReservation.reservationId}`, {
+            await axios.delete(`https://localhost:8443/api/v1/reservation/${userReservation.reservationId}`, {
                 withCredentials: true
             });
 

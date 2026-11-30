@@ -21,7 +21,7 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
         }
 
         try {
-            const response = await axios.post('http://localhost:8080/api/v1/auth/register/patient', {
+            const response = await axios.post('https://localhost:8443/api/v1/auth/register/patient', {
                 email: email,          
                 password: password,
                 name: name,
@@ -52,7 +52,7 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
         }
 
         try {
-            const response = await axios.post('http://localhost:8080/api/v1/auth/register/dentist', {
+            const response = await axios.post('https://localhost:8443/api/v1/auth/register/dentist', {
                 email: email,          
                 password: password,
                 name: name
@@ -83,7 +83,7 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
     }
 
     try {
-        const response = await axios.post('http://localhost:8080/api/v1/login', params, {
+        const response = await axios.post('https://localhost:8443/api/v1/login', params, {
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded' 
             },
@@ -99,7 +99,7 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
             let userId = null;
 
             try {
-                const patientResponse = await axios.get('http://localhost:8080/api/v1/patient/email', {
+                const patientResponse = await axios.get('https://localhost:8443/api/v1/patient/email', {
                     params: { email: email },
                     withCredentials: true
                 });
@@ -111,7 +111,7 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
                 console.log("Nie znaleziono pacjenta z tym emailem, sprawdzam lekarza...");
                 
                 try {
-                    const doctorResponse = await axios.get('http://localhost:8080/api/v1/dentist/email', {
+                    const doctorResponse = await axios.get('https://localhost:8443/api/v1/dentist/email', {
                         params: { email: email },
                         withCredentials: true
                     });
@@ -162,7 +162,7 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
             <div className="middle-section"></div>
 
             <div className="right-section">
-                <Link className="favorites-link header-link"
+                <Link className="reservation-link header-link"
                     to={isUserDentist ? "/availability" : "/reservation"}
                     onClick={(e) => {
                         if (!userId) {
@@ -171,10 +171,24 @@ export function Header({ isLoginOpen, setIsLoginOpen, userId, setUserId, isUserD
                             setAuthView('login');
                         }
                     }}>
-                    <span className="orders-text">
+                    <span className="header-text">
                         {isUserDentist ? "Dostępność" : "Rezerwacje"}
                     </span>
                 </Link>
+
+                {isUserDentist && (
+                        <Link className="reservation-link header-link"
+                            to="/visit"
+                            onClick={(e) => {
+                                if (!userId) {
+                                    e.preventDefault();
+                                    setIsLoginOpen(true);
+                                    setAuthView('login');
+                                }
+                            }}>
+                            <span className="header-text">Wizyty</span>
+                        </Link>
+                )}
 
                 <Link
                     className="profile-link header-link"

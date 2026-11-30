@@ -14,7 +14,7 @@ export function ProfilePage({ isLoginOpen, setIsLoginOpen, userId, setUserId,isU
     const navigate = useNavigate();
     const handleLogOff = async () => {
             try{
-            const response = await axios.post('http://localhost:8080/api/v1/logout')
+            const response = await axios.post('https://localhost:8443/api/v1/logout')
             setUserId(null)
             setIsUserDentist(false)
             navigate("/")
@@ -27,8 +27,8 @@ export function ProfilePage({ isLoginOpen, setIsLoginOpen, userId, setUserId,isU
         } 
     const handleDeleteProfile = async () => {
             try{
-            const response = await axios.delete(`http://localhost:8080/api/v1/auth/${userId}`)
-            await axios.post('http://localhost:8080/api/v1/auth/logout')
+            const response = await axios.delete(`https://localhost:8443/api/v1/auth/${userId}`)
+            await axios.post('https://localhost:8443/api/v1/auth/logout')
             setUserId(null)
             navigate("/")
             }
@@ -41,7 +41,7 @@ export function ProfilePage({ isLoginOpen, setIsLoginOpen, userId, setUserId,isU
     
     const handleChangeEmail = async () => {
             try{
-            const response = await axios.put(`http://localhost:8080/api/v1/auth/${userId}/email`,{
+            const response = await axios.put(`https://localhost:8443/api/v1/auth/${userId}/email`,{
                 "Email": email
             })
             setEmail('')
@@ -61,7 +61,7 @@ export function ProfilePage({ isLoginOpen, setIsLoginOpen, userId, setUserId,isU
                 alert("hasła się nie zgadzają")
                 return
             }
-            const response = await axios.put(`http://localhost:8080/api/v1/auth/${userId}/password`,{
+            const response = await axios.put(`https://localhost:8443/api/v1/auth/${userId}/password`,{
                 "PasswordHash": password
             })
             setPassword('')

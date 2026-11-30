@@ -30,7 +30,7 @@ export function AvailabilityPage({ isLoginOpen, setIsLoginOpen, userId, setUserI
 
         const fetchAvailabilities = async () => {
             try {
-                const response = await axios.get(`http://localhost:8080/api/v1/availabilities`, {
+                const response = await axios.get(`https://localhost:8443/api/v1/availabilities`, {
                     params: { 
                         idDentist: userId,
                         date: todayString 
@@ -69,7 +69,7 @@ export function AvailabilityPage({ isLoginOpen, setIsLoginOpen, userId, setUserI
                 idDentist: Number(userId)
             };
 
-            const response = await axios.post('http://localhost:8080/api/v1/availability', payload, {
+            const response = await axios.post('https://localhost:8443/api/v1/availability', payload, {
                 withCredentials: true
             });
 
@@ -90,7 +90,7 @@ export function AvailabilityPage({ isLoginOpen, setIsLoginOpen, userId, setUserI
 
         try {
             const availId = currentAvailability.id || currentAvailability.Id;
-            await axios.delete(`http://localhost:8080/api/v1/availabilities/${availId}`, {
+            await axios.delete(`https://localhost:8443/api/v1/availabilities/${availId}`, {
                 withCredentials: true
             });
 
